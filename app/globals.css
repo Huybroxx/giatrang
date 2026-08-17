@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--card);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --radius-sm: .5rem;
+  --radius-md: .65rem;
+  --radius-lg: .8rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f4f7f6;
+  --foreground: #17201e;
+  --card: #ffffff;
+  --primary: #087f6d;
+  --secondary: #e8efed;
+  --muted-foreground: #65736f;
+  --border: #d5dfdc;
+  --destructive: #c33b3b;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+  button, a, input, textarea { @apply transition-colors; }
+  button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-60; }
+}
+
+@layer components {
+  .panel { @apply rounded-2xl border bg-card text-card-foreground shadow-sm; }
+  .primary-button { @apply inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
+  .icon-button { @apply inline-flex size-10 items-center justify-center rounded-xl border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary; }
+  .field-label { @apply flex flex-col gap-2 text-sm font-medium; }
+  .field { @apply min-h-11 w-full rounded-xl border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15; }
+  .eyebrow { @apply font-mono text-[11px] font-semibold tracking-[0.16em] text-muted-foreground; }
+}
+
+::selection { background: color-mix(in srgb, var(--primary) 18%, transparent); }
